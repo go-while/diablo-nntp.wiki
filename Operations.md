@@ -1,0 +1,19 @@
+# Operations
+
+Use the installed `adm/diablo-ctl` controller for routine daemon management rather than signaling processes by name. It supports `start`, `stop`, `restart`, `status` and `check`, with optional selection of `diablo`, `dreaderd` or both. For example:
+
+```sh
+/news/adm/diablo-ctl check
+/news/adm/diablo-ctl status
+/news/adm/diablo-ctl start diablo
+```
+
+The default prefix is `/news`; use `-C <prefix>/diablo.config` for a different site. `diablo-ctl.conf` supplies daemon options and other settings. It is sourced by `/bin/sh`, so keep it owned by a trusted account and not writable by untrusted users. Put daemon options in that file, not in the init wrapper.
+
+Before starting, the controller checks configured mount points, the active file required by the selected daemon, optional age limits, optional unclean-shutdown conditions, and (when enabled) that the feeder history exists. `check` runs these checks without starting anything. `-F` bypasses them for one start; do not disable preflight permanently just to work around a missing mount or stale data file. Read the reported reason and correct the underlying site state first.
+
+The `samples/init` directory contains systemd, FreeBSD rc.d, SMF and SysV wrappers. They call `diablo-ctl`; adapt their paths and config options for a non-default prefix. When both daemons run on one host, the sample starts the feeder first and stops the reader first.
+
+The sample news-user crontab handles queue processing, spool expiration, log rotation and history trimming. Reader-specific overview/cache jobs are commented until needed. Review paths, schedule and retention before installing it. For live feeder control, `dicmd status` reports daemon state; `pause`/`go` bracket operations that need the feeder to stop accepting connections, and `exit` shuts it down cleanly. Check syslog and the configured log files after startup and after scheduled jobs.
+
+Sources: `samples/adm/diablo-ctl:3-43`, `samples/adm/diablo-ctl.conf:1-11,13-66`, `samples/init/README:3-21,45-83`, `INSTALL:151-160`, `samples/adm/crontab.sample:1-36`, `man/dicmd.8:19-85`.
