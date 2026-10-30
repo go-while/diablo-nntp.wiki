@@ -22,7 +22,7 @@ No. It expires reader overview records. Feeder article storage is managed by `de
 
 ## Why are cancels refused, or Cancel-Lock tests skipped?
 
-The default `readercanlock require-auth` requires a matching key for a locked article. A build without libcanlock cannot verify keys and refuses cancels in the safe modes. Some tests require that library; see [Cancel-Lock](Cancel-Lock).
+The default `readercanlock require-auth` withdraws only articles that carry a Cancel-Lock, and only for a cancel with the matching Cancel-Key; an article without a lock is not withdrawn. A build without libcanlock cannot verify keys and refuses cancels in the safe modes. Some tests require that library; see [Cancel-Lock](Cancel-Lock).
 
 ## Is `README.DGP` a guide to a working feature?
 
