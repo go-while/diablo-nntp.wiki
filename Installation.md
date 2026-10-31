@@ -2,13 +2,15 @@
 
 ## Choose a build path
 
-The project uses GNU Make on Linux and illumos. FreeBSD supports its native BSD Make as well as GNU Make. Traditional Solaris Make is not supported; use `gmake` on illumos. The checked-in `lib/vendor.h` enables optional features, so first compare those choices with the libraries available on the target system.
+The project uses GNU Make on Linux and illumos. FreeBSD supports its native BSD Make as well as GNU Make. Traditional Solaris Make is not supported; use `gmake` on illumos. The optional features in `lib/vendor.h` are all `#undef` as shipped; `./configure` detects the libraries on the target system and turns the matching ones on.
 
-Core development dependencies are a C compiler, OpenSSL headers/libraries and zlib headers/libraries. Berkeley DB 1.85-compatible files are needed only when `DB_ENABLED` or `REJECT_DB` is enabled. Both are enabled in the checked-in `lib/vendor.h`, so a default build needs them. RADIUS development files are needed when `RADIUS_ENABLED` is enabled. RADIUS is off by default (`#undef RADIUS_ENABLED` in `lib/vendor.h`). Enable it only with a libradius the build can use (FreeBSD or SmartOS); Linux has no BSD libradius. Cancel-Lock support requires libcanlock 3.3.0 or later; see [Cancel-Lock](Cancel-Lock) before building without it.
+Core development dependencies are a C compiler, OpenSSL headers/libraries and zlib headers/libraries. The optional features are all `#undef` in `lib/vendor.h` as shipped; `./configure` turns them on where it finds the library. Berkeley DB 1.85-compatible files are needed only if `./configure` enables `DB_ENABLED`/`REJECT_DB`, so a default build does not need them. RADIUS uses radcli on Linux and libradius on FreeBSD/SmartOS, enabled by `./configure` where a RADIUS library is found (`--with-radcli` forces radcli). Cancel-Lock support requires libcanlock 3.3.0 or later; see [Cancel-Lock](Cancel-Lock) before building without it.
 
-Typical build commands are:
+Run `./configure` first: it detects the optional libraries and writes `config.mk`, and `make` refuses to build until it has run. Force a choice with `--with-NAME`/`--without-NAME`, or use `./configure -n` to report what it would do without writing anything (run `make clean` after changing the configuration). Then build:
 
 ```sh
+./configure
+
 # Linux (GNU Make), or FreeBSD's native BSD Make
 make -j4
 
@@ -16,7 +18,7 @@ make -j4
 gmake -j4
 ```
 
-Consult `README.md` for platform-specific package names. They vary between distributions and repositories.
+Consult `README.md` for platform-specific package names and the full `./configure` option list. They vary between distributions and repositories.
 
 ## Install and configure
 
@@ -29,7 +31,7 @@ make install       # GNU Make or FreeBSD BSD Make
 gmake install      # illumos or FreeBSD GNU Make
 ```
 
-Configuration files are copied as real files only when absent; an install does not replace an existing site configuration. The installer creates an empty `dactive.kp`. Files are normally installed with restrictive modes because reader access configuration can contain credentials: configuration files are 0640, the reader's cache files 0600, logs and `dreaderd.status` 0640, and the log and run directories 0750. Review permissions after upgrades, especially for files created by older installs; an existing file keeps its mode. `bininstall` updates executables, samples, scripts and manuals without creating configuration files. (`INSTALL` describes it more narrowly as replacing only the programs; `install-portable.sh` also refreshes the samples, `adm` scripts and manuals, and never touches the site's configuration files.)
+Configuration files are copied as real files only when absent; an install does not replace an existing site configuration. The installer creates an empty `dactive.kp`. Files are normally installed with restrictive modes because reader access configuration can contain credentials: configuration files are 0640, the reader's cache files 0600, logs and `dreaderd.status` 0640, and the log and run directories 0750. Review permissions after upgrades, especially for files created by older installs; an existing file keeps its mode. `bininstall` updates executables, samples, scripts and manuals without creating configuration files; a differing `adm` file is kept and the new one written alongside as `.new`.
 
 `PREFIX` changes the install destination, not the programs' compiled-in default configuration path. For a non-default prefix, point startup at that site's `diablo.config` with `-C` or `DIABLO_CONFIG_PATH`, and set `path_home` in the configuration. `DESTDIR` (which must be an absolute path) stages an install for packaging and intentionally skips ownership changes:
 

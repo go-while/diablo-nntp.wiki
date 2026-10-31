@@ -1,6 +1,6 @@
 # Operations
 
-Use the installed `adm/diablo-ctl` controller for routine daemon management rather than signaling processes by name. It supports `start`, `stop`, `restart`, `status` and `check`, with optional selection of `diablo`, `dreaderd` or both. Without a daemon name, it acts on the `DIABLO_DAEMONS` list in `diablo-ctl.conf` (sample default: `diablo` only). For example:
+Use the installed `adm/diablo-ctl` controller for routine daemon management rather than signaling processes by name. It supports `start`, `stop`, `restart`, `status` and `check`, with optional selection of `diablo`, `dreaderd` or `all`. Without a daemon name, it acts on the `DIABLO_DAEMONS` list in `diablo-ctl.conf` (sample default: `diablo` only). For example:
 
 ```sh
 /news/adm/diablo-ctl check

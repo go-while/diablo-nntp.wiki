@@ -1,6 +1,6 @@
 # Diablo operator guide
 
-This wiki turns the public Diablo documentation and sample configuration into an operator-oriented starting point. It describes the public `main` snapshot at `bafa2b4530bd00179bfdfccb9982a0f629e049bf`; options and defaults can change, so check the manuals and configuration files that ship with the version you build.
+This wiki turns the public Diablo documentation and sample configuration into an operator-oriented starting point. It describes the public `main` snapshot at `0d35df7` (2026-10-31); options and defaults can change, so check the manuals and configuration files that ship with the version you build.
 
 Diablo has two related services:
 
