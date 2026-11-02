@@ -12,4 +12,4 @@ Use random secrets of at least 32 characters; keep admin and user secrets distin
 
 `dcanlock key '<message-id>'` prints a Cancel-Key value; `dcanlock lock '<message-id>'` prints a corresponding lock. `dcanlock verify` checks whether a key matches a lock without needing the secret. `dcanlock cancel` can write a complete admin cancel article; to post it through `dreaderd`, the reader's access definition needs `approve yes` if the `Approved:` header is kept, and the user must be allowed to post control messages. Run these tools with access to the needed configuration/secrets, and handle their output as sensitive operational data. `dcanlock` is built only when `CANLOCK_ENABLED` is defined.
 
-Sources: `README.READER:446-497`, `samples/diablo.config:599-625`, `samples/dreader.access:43-64`, `lib/vendor.h:88-98`, `man/dcanlock.8:63-128,160-178,236-241`.
+Sources: `README.READER:439-490`, `samples/diablo.config:597-623`, `samples/dreader.access:43-64`, `lib/vendor.h:88-98`, `man/dcanlock.8:63-128,160-178,236-241`.

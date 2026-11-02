@@ -28,4 +28,4 @@ The default `readercanlock require-auth` withdraws only articles that carry a Ca
 
 No. The file labels DGP as experimental and not implemented.
 
-Sources: `samples/feeder+reader/README:1-10`, `README.SERVER:17-34`, `README.READER:22-30,157-207`, `README.md:383-405`, `man/dexpireover.8:66-94`, `samples/diablo.config:599-625`, `README.DGP:1-8`.
+Sources: `samples/feeder+reader/README:1-10`, `README.SERVER:17-34`, `README.READER:22-30,157-207`, `README.md:383-405`, `man/dexpireover.8:66-94`, `samples/diablo.config:597-623`, `README.DGP:1-8`.

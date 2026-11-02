@@ -15,4 +15,4 @@ Run as an ordinary user or as `news`, not root. Without `DIABLO_BIN`, the tests 
 
 Linux supports the test peer source address `127.0.0.2` on loopback. On FreeBSD/macOS or illumos, add that loopback alias first using the commands in `tests/e2e/README.md`. The optional `ci/build-on-host` helper installs packages, creates the `news` account and builds. It needs root, modifies the host, and runs `./configure` in its copy, which sets `lib/vendor.h` from the libraries it finds (zlib, libcanlock, Berkeley DB, cdb, PAM, LDAP, Perl, RADIUS); `E2E_NO_CANLOCK=1` passes `--without-canlock`. Run it as root from a throwaway copy of the source tree on a throwaway test machine, and read the script first.
 
-Sources: `tests/e2e/README.md:1-17,133-170`, `tests/e2e/go.mod:1-3`, `tests/e2e/ci/build-on-host:1-16`.
+Sources: `tests/e2e/README.md:1-17,162-215`, `tests/e2e/go.mod:1-3`, `tests/e2e/ci/build-on-host:1-16`.
