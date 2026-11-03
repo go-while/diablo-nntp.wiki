@@ -16,6 +16,7 @@ You can operate either service alone or run both together. A feeder is the usual
 - [Reader setup](Reader-Setup) — reader topology, access rules, overview and spool connections.
 - [Operations](Operations) — controller, startup checks, init wrappers, monitoring and scheduled jobs.
 - [Expiry and history](Expiry-and-History) — keep spool, history and overview maintenance distinct.
+- [Storage on ZFS](Storage-on-ZFS) — how each store writes, suggested datasets and ZFS pitfalls.
 - [Cancel-Lock](Cancel-Lock) — verification modes, secrets and `dcanlock`.
 - [Testing](Testing) — run the end-to-end suite safely on an isolated machine.
 - [FAQ](FAQ) — common topology and configuration questions.
